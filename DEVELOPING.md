@@ -9,6 +9,14 @@ Keep licence notices with redistributed code and binaries.
 The PDF helper has separate build instructions in **Source/PDF-Engine/BUILD.md**. Keep its complete Tools/PDF runtime beside the released app. The helper and bundled components retain their individual licences. Upstream source archives use Git LFS; use a Git client with LFS to publish this repository.
 
 
+## Interface (0.13)
+
+`Source/Web/index.html` holds the bar, the Library menu and the four desks. The modules still create their own controls; `shell.js` runs last, once the page has loaded, and moves each control into a rail, a panel or a menu. It also handles the shared Undo and Redo, the amber next step, and Find. A new button that a module adds to the old column or toolbar appears under Tools (Library), Layers (Production) or Board options until `shell.js` gives it a place.
+
+`features.css` holds the layouts of dialogs, readers and board items. `library.css` holds this studio's colours, desks, cards and responsive rules. New dialogs should add their layout to `features.css`, not inject styles from script.
+
+`look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. Run `node Source/Tests/shell-browser.cjs` after interface changes.
+
 ## Document hub development
 
 Runtime binaries under Tools/Documents are optional build dependencies, not application source. Put an unmodified LibreOffice administrative image at `Tools/Documents/LibreOffice`, retaining its original licences, or connect an installed renderer in the app. Document rendering runs locally and only when requested.

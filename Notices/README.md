@@ -1,5 +1,7 @@
 # Credits and licences
 
+The interface uses Albert Sans and Bowlby One, bundled unmodified under the SIL Open Font License 1.1. Keep albertsans-OFL.txt and bowlbyone-OFL.txt when sharing.
+
 The original Jago Library application source is MIT licensed. Assets you import keep their own licences. The three bundled fonts use the included SIL Open Font Licence. Microsoft WebView2 hosts the Windows edition; its licence and notices are embedded in the application.
 
 PDF rendering uses Mozilla PDF.js (Apache 2.0); PDF assembly uses pdf-lib (MIT). Their notices are in Source/Vendor.
