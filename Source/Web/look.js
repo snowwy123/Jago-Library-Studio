@@ -62,7 +62,7 @@ function pick(name,draw,w,h){const b=document.createElement('button'),c=document
 
 /* ---------- Menus and the parts the suite bridge adds ---------- */
 function menus(){for(const menu of all('[popover]')){
- menu.addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;const by=all(`[popovertarget="${menu.id}"]`).find(b=>b.offsetParent)||all(`[popovertarget="${menu.id}"]`)[0];if(!by)return;const r=by.getBoundingClientRect(),up=r.top>innerHeight/2;Object.assign(menu.style,{left:Math.max(8,Math.min(innerWidth-272,r.left))+'px',top:up?'auto':r.bottom+6+'px',bottom:up?innerHeight-r.top+10+'px':'auto'})});
+ menu.addEventListener('beforetoggle',e=>{if(e.newState!=='open')return;const by=all(`[popovertarget="${menu.id}"]`).find(b=>b.offsetParent)||all(`[popovertarget="${menu.id}"]`)[0];if(!by)return;const r=by.getBoundingClientRect(),up=r.top>innerHeight/2;Object.assign(menu.style,{left:Math.max(8,Math.min(innerWidth-272,r.left))+'px',top:up?'auto':r.bottom+6+'px',bottom:up?innerHeight-r.top+10+'px':'auto',maxHeight:Math.max(200,(up?r.top:innerHeight-r.bottom)-22)+'px'})});
  if(!menu.hasAttribute('data-stay'))menu.addEventListener('click',e=>{if(e.target.closest('button'))menu.hidePopover()});
 }
  all('[data-press]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.press)?.click());
