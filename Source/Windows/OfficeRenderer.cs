@@ -4,7 +4,7 @@ internal static class OfficeRenderer {
  internal static readonly string[] Extensions={".docx",".doc",".odt",".rtf",".pptx",".ppt",".odp",".xlsx",".xls",".ods"};
  internal static async Task<byte[]> Convert(string engine,string source,string work,CancellationToken cancel){
   if(!Extensions.Contains(Path.GetExtension(source).ToLowerInvariant()))throw new InvalidOperationException("Choose a Word, OpenDocument, RTF, PowerPoint or Excel document.");
-  var original=new FileInfo(source);if(!original.Exists||original.Length>20000000||(original.Attributes&FileAttributes.ReparsePoint)!=0)throw new InvalidOperationException("Choose an available document under 20 MB.");
+  var original=new FileInfo(source);if(!original.Exists||original.Length>80000000||(original.Attributes&FileAttributes.ReparsePoint)!=0)throw new InvalidOperationException("Choose an available document under 80 MB.");
   Directory.CreateDirectory(work);string profile=Path.Combine(work,"profile"),user=Path.Combine(profile,"user"),input=Path.Combine(work,"document"+original.Extension.ToLowerInvariant());Directory.CreateDirectory(user);
   // A private profile never inherits trusted macro locations or modifies the user's office preferences.
   File.WriteAllText(Path.Combine(user,"registrymodifications.xcu"),"<?xml version=\"1.0\"?><oor:items xmlns:oor=\"http://openoffice.org/2001/registry\"><item oor:path=\"/org.openoffice.Office.Common/Security/Scripting\"><prop oor:name=\"MacroSecurityLevel\" oor:op=\"fuse\"><value>3</value></prop><prop oor:name=\"DisableMacrosExecution\" oor:op=\"fuse\"><value>true</value></prop><prop oor:name=\"SecureURL\" oor:op=\"fuse\"><value/></prop></item><item oor:path=\"/org.openoffice.Office.Writer/Content/Update\"><prop oor:name=\"Link\" oor:op=\"fuse\"><value>0</value></prop></item></oor:items>");
@@ -15,7 +15,7 @@ internal static class OfficeRenderer {
    process.Start();job.Attach(process);var error=process.StandardError.ReadToEndAsync();var output=process.StandardOutput.ReadToEndAsync();var finished=Task.Run(()=>process.WaitForExit());var cancelled=Task.Delay(120000,cancel);
    if(await Task.WhenAny(finished,cancelled)!=finished){job.Dispose();try{process.Kill();}catch{}if(cancel.IsCancellationRequested)throw new OperationCanceledException();throw new TimeoutException("Document rendering took too long. Try a smaller document.");}
    string stderr=await error;await output;cancel.ThrowIfCancellationRequested();string pdf=Path.Combine(work,"document.pdf");if(process.ExitCode!=0||!File.Exists(pdf))throw new InvalidOperationException("The document could not be rendered. It may be encrypted, damaged or unsupported.");
-   if(new FileInfo(pdf).Length>20000000)throw new InvalidOperationException("The PDF exceeds the 20 MB preview limit. Reduce large embedded images.");return File.ReadAllBytes(pdf);
+   if(new FileInfo(pdf).Length>80000000)throw new InvalidOperationException("The PDF exceeds the 80 MB preview limit. Reduce large embedded images.");return File.ReadAllBytes(pdf);
   }
  }
  internal static void StripExternalResources(string input){using(var archive=ZipFile.Open(input,ZipArchiveMode.Update)){
