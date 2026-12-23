@@ -134,6 +134,8 @@ const SHELL_ART = {
     inside.append(...search.childNodes);
     filters.append(inside);
   }
+  const filterTitle = filters.querySelector('h2,h3');
+  filterTitle ? filterTitle.after(lookFilterRow()) : filters.prepend(lookFilterRow());
   shellMove(filters, 'filterSummary', 'resetFilters');
   shellMove($('addMenu'), 'import', 'folder', 'captureInboxFolder', 'examples');
 
@@ -191,7 +193,7 @@ const SHELL_ART = {
     pill.hidden = !selected.size;
     $('pickCount').textContent = selected.size + ' selected';
     $('compare').hidden = [...selected].filter((k) => asset(k)?.type === 'font').length < 2;
-    const on = narrowing.filter((id) => $(id)?.value && $(id).value !== '0').length;
+    const on = narrowing.filter((id) => $(id)?.value && $(id).value !== '0').length + (lookActive() ? 1 : 0);
     filterButton.textContent = on ? 'Filters · ' + on : 'Filters';
     filterButton.setAttribute('aria-pressed', !!on);
     for (const b of rail.children) b.setAttribute('aria-pressed', b.classList.contains('active'));
@@ -219,7 +221,8 @@ function shellDetails() {
     remove = $('removeAsset'),
     use = $('useAsset'),
     acts = shellMake('div', '', 'acts'),
-    rest = shellMake('details', 'assetMore', '', '<summary>More with this asset</summary>');
+    rest = shellMake('details', 'assetMore', '', '<summary>More with this asset</summary>'),
+    colours = at('.lookPalette');
   rest.open = !!shellDetails.open;
   rest.ontoggle = () => (shellDetails.open = rest.open);
   if (use) use.className = 'go';
@@ -232,7 +235,7 @@ function shellDetails() {
   for (const b of acts.children) b.classList.remove('full');
   const facts = ['assetTags', 'assetCategory', 'assetUsageNote'].map((id) => $(id)?.closest('label')),
     path = [...box.querySelectorAll(':scope>p')].find((p) => p.querySelector(':scope>code')),
-    first = [picture, at('h2'), at('audio'), at('.badge'), path, use, acts, box.querySelector('.projectFileSummary'), ...facts].filter(Boolean),
+    first = [picture, colours, at('h2'), at('audio'), at('.badge'), path, use, acts, box.querySelector('.projectFileSummary'), ...facts].filter(Boolean),
     folds = [...box.querySelectorAll(':scope>details')];
   rest.append(...[...box.childNodes].filter((n) => !first.includes(n) && !folds.includes(n) && n !== remove));
   for (const s of rest.querySelectorAll(':scope>.section,:scope>.workflowActions')) if (!s.children.length) s.remove();

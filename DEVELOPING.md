@@ -9,13 +9,30 @@ Keep licence notices with redistributed code and binaries.
 The PDF helper has separate build instructions in **Source/PDF-Engine/BUILD.md**. Keep its complete Tools/PDF runtime beside the released app. The helper and bundled components retain their individual licences. Upstream source archives use Git LFS; use a Git client with LFS to publish this repository.
 
 
-## Interface (0.13)
+## Interface
 
 `Source/Web/index.html` holds the bar, the Library menu and the four desks. The modules still create their own controls; `shell.js` runs last, once the page has loaded, and moves each control into a rail, a panel or a menu. It also handles the shared Undo and Redo, the amber next step, and Find. A new button that a module adds to the old column or toolbar appears under Tools (Library), Layers (Production) or Board options until `shell.js` gives it a place.
 
 `features.css` holds the layouts of dialogs, readers and board items. `library.css` holds this studio's colours, desks, cards and responsive rules. New dialogs should add their layout to `features.css`, not inject styles from script.
 
 `look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. Run `node Source/Tests/shell-browser.cjs` after interface changes.
+
+## The reader (0.14)
+
+One reader opens PDFs, Word, slides, sheets, RTF and OpenDocument files.
+
+- `reader.js` is the window: scrolling, thumbnails, contents, search, selection, printing. It reads from a *book* (`pdfBook` or `layoutBook`) with a page count, sizes, text and drawing.
+- `office-pages.js` turns Office files into real pages: its own page breaks, headers, footers and page numbers. `printable()` gives one self-contained HTML file.
+- `pdf-editable.js` holds PDF to Word. "Same look" keeps the artwork as a picture without text and puts every line back as an editable box.
+- `pdf-workbench.js` starts PDF.js. Each document has its own worker. `Vendor/pdf-support` holds the scan decoders, character maps and fonts, packed into the page. **pdf.mjs, pdf.worker.mjs and pdf-support must come from the same pdfjs-dist release** (now 5.6.205): mixed releases fail on JBIG2 and JPEG 2000 scans.
+
+In the Windows edition, `Documents.cs` picks who lays a file out: Microsoft Office (`MicrosoftOffice.cs`), LibreOffice (`OfficeRenderer`) or Library itself (`PagePrinter.cs`, which prints the HTML in a hidden WebView2). Office runs hidden with macros off, on a copy of the file, and only the process Library started is closed. Word's PDF helper always shows a notice and waits; Library presses OK on the helper it started. If Word is force-closed on a file it asks about that path next time, so keep the paths unique.
+
+Checks: `make-awkward-documents.py <dir>` and `make-office-samples.py <dir>` make the files, then run `node Source/Tests/browser-reader.cjs <awkward> <samples>` and `python Source/Tests/native-reader.py <awkward> <samples> [soffice.exe]`.
+
+## Find by look (0.14)
+
+`find-by-look.js` keeps up to eight colours per picture with how much each covers, compared in OKLab with hue weighted above brightness. Pictures are read when first needed. Check: `browser-find-by-look.cjs`.
 
 ## Document hub development
 
