@@ -23,7 +23,7 @@ sealed partial class WorldWindow {
   try {
    string key=Convert.ToString(message["id"]),source;
    if(!assetPaths.TryGetValue(key,out source)||!File.Exists(source))throw new IOException("Original image unavailable. Reconnect its file or folder.");
-   if(!new[]{".png",".jpg",".jpeg",".bmp",".gif",".tif",".tiff"}.Contains(Path.GetExtension(source).ToLowerInvariant()))throw new IOException("Use the browser decoder for this image format.");
+   if(!new[]{".png",".jpg",".jpeg",".bmp",".gif",".tif",".tiff",".jfif",".pjpeg",".pjp",".heic",".heif",".jxl",".ico"}.Contains(Path.GetExtension(source).ToLowerInvariant()))throw new IOException("Use the browser decoder for this image format.");
    int requested=message.ContainsKey("edge")?Convert.ToInt32(message["edge"]):640;
    int edge=requested<=640?640:requested<=2048?2048:4096;
    entered=await imagePreviewGate.WaitAsync(60000);if(!entered)throw new IOException("Preview queue is busy. Try again shortly.");

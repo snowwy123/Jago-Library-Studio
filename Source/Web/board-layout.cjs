@@ -6,7 +6,7 @@
   const list=items.filter(i=>!i.locked).map(i=>({...i}));if(!list.length)return [];
   const gap=Math.max(0,Math.min(256,Number(options.gap??8))),size=options.size||'keep',shape=options.shape||'square';
   const area=list.reduce((n,i)=>n+i.w*i.h,0)/list.length,aw=list.reduce((n,i)=>n+i.w,0)/list.length,ah=list.reduce((n,i)=>n+i.h,0)/list.length;
-  for(const i of list){const ratio=i.w/i.h;if(size==='area'){i.w=Math.sqrt(area*ratio);i.h=i.w/ratio;}else if(size==='width'){i.w=aw;i.h=i.w/ratio;}else if(size==='height'){i.h=ah;i.w=i.h*ratio;}const shrink=Math.min(1,8192/i.w,8192/i.h);i.w*=shrink;i.h*=shrink;}
+  for(const i of list){const ratio=i.w/i.h;if(size==='area'){i.w=Math.sqrt(area*ratio);i.h=i.w/ratio;}else if(size==='width'){i.w=aw;i.h=i.w/ratio;}else if(size==='height'){i.h=ah;i.w=i.h*ratio;}const shrink=Math.min(1,32768/i.w,32768/i.h);i.w*=shrink;i.h*=shrink;}
   let arranged;
   if(shape==='row'||shape==='column'){let cursor=0;const cross=Math.max(...list.map(i=>shape==='row'?i.h:i.w));arranged=list.map(i=>{const next={...i,x:shape==='row'?cursor:(cross-i.w)/2,y:shape==='row'?(cross-i.h)/2:cursor};cursor+=(shape==='row'?i.w:i.h)+gap;return next;});}
   else if(shape==='grid'){const cols=Math.max(1,Math.min(list.length,Math.round(Number(options.columns)||4))),widths=Array(cols).fill(0),heights=[];list.forEach((i,n)=>{widths[n%cols]=Math.max(widths[n%cols],i.w);heights[Math.floor(n/cols)]=Math.max(heights[Math.floor(n/cols)]||0,i.h);});arranged=list.map((i,n)=>{const c=n%cols,r=Math.floor(n/cols);return{...i,x:widths.slice(0,c).reduce((a,v)=>a+v+gap,0)+(widths[c]-i.w)/2,y:heights.slice(0,r).reduce((a,v)=>a+v+gap,0)+(heights[r]-i.h)/2};});}

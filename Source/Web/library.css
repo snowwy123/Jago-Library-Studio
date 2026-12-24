@@ -376,3 +376,13 @@ dialog.templateModal{width:min(1180px,calc(100vw - 60px));max-width:none}
 @media(prefers-reduced-motion:reduce){.designShelf canvas{transition:none}}
 .projectHome.dropping .projectCover{outline:4px dashed var(--j-go,#f4b02c);outline-offset:-14px}
 #emptyDesign .toolbar button{background:var(--j-well)}
+
+/* A reference is never blank: it says when it is loading, missing or could not be shown. */
+.referenceItem[data-state=loading]::before,.referenceItem[data-state=failed]::before,.referenceItem[data-state=missing]::before{content:attr(data-name);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;text-align:center;font-size:14px;line-height:1.35;background:var(--j-panel,#fff);color:var(--j-ink,#222);border:2px dashed var(--j-rule,#999);border-radius:6px}
+.referenceItem[data-state=failed]::before{content:"Could not show\A" attr(data-name);white-space:pre-wrap}
+.referenceItem[data-state=missing]::before{content:"File moved\A" attr(data-name);white-space:pre-wrap}
+.referenceItem:is([data-state=loading],[data-state=failed],[data-state=missing]) img{opacity:0}
+.referenceItem.crisp img{image-rendering:pixelated}
+.referenceItem.blends{box-shadow:0 0 0 1.5px var(--j-rule,#999)}
+.referenceItem.blends img{filter:drop-shadow(0 0 1px #888) drop-shadow(0 0 1px #888)}
+.boardImportList{max-height:45vh;overflow:auto;padding-left:20px}.boardImportList li{margin:8px 0;overflow-wrap:anywhere}
