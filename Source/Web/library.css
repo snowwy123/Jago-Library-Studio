@@ -386,3 +386,17 @@ dialog.templateModal{width:min(1180px,calc(100vw - 60px));max-width:none}
 .referenceItem.blends{box-shadow:0 0 0 1.5px var(--j-rule,#999)}
 .referenceItem.blends img{filter:drop-shadow(0 0 1px #888) drop-shadow(0 0 1px #888)}
 .boardImportList{max-height:45vh;overflow:auto;padding-left:20px}.boardImportList li{margin:8px 0;overflow-wrap:anywhere}
+
+/* Board sections */
+.boardSection{position:absolute;box-sizing:border-box;border-radius:14px;background:color-mix(in srgb,var(--section) 16%,transparent);outline:2px solid color-mix(in srgb,var(--section) 55%,transparent)}
+.boardSectionHead{display:flex;align-items:center;gap:10px;height:46px;box-sizing:border-box;padding:0 14px 0 6px;border-radius:14px 14px 0 0;background:var(--section);color:#14202a;cursor:move;user-select:none;touch-action:none;font-weight:700;font-size:20px}
+.boardSection.folded .boardSectionHead{border-radius:14px}
+.boardSectionFold{all:unset;width:34px;height:34px;text-align:center;font-size:20px;line-height:34px;border-radius:9px;cursor:pointer}
+.boardSectionFold:hover,.boardSectionFold:focus-visible{background:#14202a22}
+.boardSectionName{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.boardSectionCount{margin-left:auto;font-weight:500;opacity:.75}
+.boardSectionInput{flex:1;min-width:0;height:32px;margin:0;padding:0 8px;border:0;border-radius:8px;background:#fff;color:#14202a;font:inherit;font-size:20px}
+.boardSectionGrip{position:absolute;right:-7px;bottom:-7px;width:20px;height:20px;border-radius:6px;background:var(--section);border:2px solid #14202a;box-sizing:border-box;cursor:nwse-resize;touch-action:none}
+.boardSectionColours{display:flex;gap:6px;padding:8px 10px}
+.boardSectionColours button{width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;border-radius:7px}
+.referenceItem[hidden]{display:none}
