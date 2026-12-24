@@ -1,0 +1,22 @@
+// The built-in designs, the empty first page, the project's start shelf and text spacing.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||process.env.PLAYWRIGHT_PATH||'playwright'),path=require('path'),assert=require('assert');
+(async()=>{const b=await chromium.launch({channel:'msedge'}),p=await b.newPage({viewport:{width:1440,height:900}}),errors=[];p.on('pageerror',e=>errors.push(e.message));const shot=async n=>process.env.S&&p.screenshot({path:process.env.S+'/d-'+n+'.png'});let done=0;const ok=(name,v)=>{assert(v,name);done++;console.log('ok',name)};
+await p.goto('file:///'+path.resolve(__dirname,'../../index.html').replace(/\\/g,'/'));await p.waitForFunction('window.appReady');await p.waitForTimeout(900);
+await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();JagoLibrary.setWorkspace('home')});await p.waitForTimeout(900);await shot('home');
+ok('the project offers designs to start from',await p.locator('.startDesigns canvas').count()===7);
+await p.click('#productionTab').catch(()=>p.evaluate(()=>JagoLibrary.setWorkspace('production')));await p.waitForTimeout(900);await shot('empty');
+ok('an empty page asks what you are making',await p.locator('#emptyDesign').isVisible());
+await p.click('#emptyDesign button:has-text("Start blank")');ok('a blank page is still one click away',!await p.locator('#emptyDesign').isVisible());
+const all=await p.evaluate(async()=>{const before=state.assets.length,out=[];for(const t of DesignTemplates.list){const l=DesignTemplates.build(t.key);out.push({key:t.key,size:l.width===t.width&&l.height===t.height,texts:l.layers.filter(l=>l.kind==='text').every(l=>l.size>=16&&l.text.length),inside:l.layers.filter(l=>l.kind==='text').every(l=>l.x>=0&&l.x+l.w<=t.width+1&&l.y>=0&&l.y+l.h<=t.height+40),art:l.layers.filter(l=>l.kind==='image').every(l=>asset(l.assetId))})}return{out,same:before===state.assets.length}});
+for(const k of ['size','texts','inside','art'])assert.deepEqual(all.out.filter(o=>!o[k]).map(o=>o.key),[],k);ok('every design is complete and inside its page',all.out.length===26);ok('looking at designs adds nothing to the project',all.same);
+await p.evaluate(()=>JagoLibrary.showTemplateGallery());await p.waitForTimeout(2500);await shot('gallery');ok('the gallery draws every design',await p.locator('.templateSample canvas').count()===26);
+await p.selectOption('#userTemplateFilter','Selling');await p.waitForTimeout(600);ok('designs are sorted by use',await p.locator('.userTemplateCard').count()===5);
+await p.locator('[data-template=product] .templateSample').click();await p.waitForTimeout(700);
+const used=await p.evaluate(()=>({name:state.boards.find(b=>b.id===state.activeBoard).name,boards:state.boards.length,layers:state.layout.layers.length,art:state.layout.layers.filter(l=>l.kind==='image').every(l=>state.assets.some(a=>a.id===l.assetId))}));
+ok('clicking a picture uses that design',used.name==='Product card'&&used.layers>5&&used.art);ok('it takes the place of the untouched first page',used.boards===1);
+await p.evaluate(()=>{layerId=state.layout.layers.find(l=>l.text==='Made to keep').id;renderProduction()});await p.waitForTimeout(400);
+const spacing=await p.evaluate(async()=>{const i=document.querySelector('#layerSpacing');i.value=12;i.onchange();const l=layer(),svg=await(await layoutSVG(state.layout)).text(),r={l:l.spacing,svg:svg.includes('letter-spacing="12"')};undo();r.undone=!layer()?.spacing&&!state.layout.layers.some(l=>l.spacing);validateProject(JSON.parse(JSON.stringify(state)));return r});await shot('used');
+ok('letter spacing reaches the page, SVG and Undo',spacing.l===12&&spacing.svg&&spacing.undone);
+const old=await p.evaluate(()=>{const c=document.createElement('canvas').getContext('2d'),l={kind:'text',text:'A\nB',x:0,y:0,w:90,h:90,size:20,font:'Arial',color:'#000000',align:'left',opacity:1,weight:400},ys=[];c.fillText=(t,x,y)=>ys.push(y);return paint(c,1,false,{width:90,height:90,background:'#ffffff',layers:[l]}).then(()=>ys)});ok('older text keeps its line spacing',old[1]===25);
+await p.evaluate(()=>JagoLibrary.setWorkspace('home'));await p.waitForTimeout(900);await shot('home2');
+assert.deepEqual(errors,[]);console.log(done+' passed');await b.close()})().catch(e=>{console.error(e);process.exit(1)});

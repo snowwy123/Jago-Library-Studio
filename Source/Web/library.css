@@ -346,3 +346,33 @@ html body.boardOnly #referenceWorkspace.focusMode{grid-template-rows:auto minmax
 #appMenu label:has(>#projectName){gap:12px}
 #appMenu #projectName{flex:1;border:0;border-radius:9px;background:var(--j-well);height:36px;padding:0 10px;font-weight:600}
 .slide>#layer_weight_value{display:none}
+
+/* ---------- Designs to start from ---------- */
+.projectCover.emptyCover{align-content:center;justify-items:center;gap:10px;padding:26px}
+.projectCover.emptyCover span{padding:0;max-width:9em}
+.projectCover.emptyCover small{color:var(--j-barText);font-size:14px;max-width:24em;text-align:center;line-height:1.45}
+.projectCover.emptyCover button{margin-top:10px;background:var(--j-go,#f4b02c);color:#16262b;font-weight:700}
+.startDesigns{background:var(--j-panel);border-radius:18px;padding:20px 24px 16px;margin-bottom:14px}
+.startDesigns header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.startDesigns h2{margin:0}
+.designShelf{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.designShelf button{flex:none;display:grid;grid-template-rows:170px auto;place-items:center;gap:8px;padding:10px;background:none;border-radius:14px;height:auto}
+.designShelf button:hover{background:var(--j-well)}
+.designShelf canvas{max-width:180px;max-height:170px;border-radius:6px;box-shadow:0 1px 5px rgb(18 38 43/.22);transition:transform .14s}
+.designShelf button:hover canvas{transform:translateY(-3px)}
+.designShelf span{font-weight:650;font-size:13px}
+#emptyDesign{position:absolute;z-index:3;background:var(--j-panel);color:var(--j-text,#16262b);border-radius:20px;padding:26px 26px 20px;box-shadow:0 14px 50px rgb(10 24 28/.32);max-width:min(760px,calc(100% - 48px));text-align:center}
+#emptyDesign[hidden]{display:none}
+#emptyDesign h2{margin:0 0 14px;font:400 28px/1.1 var(--j-sign)}
+#emptyDesign .toolbar{justify-content:center;margin-top:10px}
+dialog.templateModal{width:min(1180px,calc(100vw - 60px));max-width:none}
+.templateModal .userTemplateFields{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.templateModal .userTemplateGrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.templateModal .userTemplateCard[data-template]{cursor:pointer;text-align:left}
+.templateModal .templateSample{height:230px;background:none!important}
+.templateModal .templateThumb{max-width:100%;max-height:230px;width:auto;height:auto;border-radius:6px;box-shadow:0 1px 6px rgb(18 38 43/.24)}
+.templateModal .userTemplateCard h3{font-size:16px}
+.templateModal .userTemplateCard p{margin:0;flex:1}
+@media(prefers-reduced-motion:reduce){.designShelf canvas{transition:none}}
+.projectHome.dropping .projectCover{outline:4px dashed var(--j-go,#f4b02c);outline-offset:-14px}
+#emptyDesign .toolbar button{background:var(--j-well)}
