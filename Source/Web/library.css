@@ -171,7 +171,8 @@ p{margin:0 0 12px}
 .layerRow>button:first-child{flex:1;text-align:left;padding:0 12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .panel .layerRow button.active{background:var(--j-fill)}
 .fieldPair{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
-.fieldPair input[type=number]{width:60px!important}
+.fieldPair input[type=number]{width:auto!important;min-width:34px;flex:1 1 34px}
+.fieldPair label{padding:0 9px!important;gap:4px!important;min-width:0}
 #layerDetails{display:flex;flex-direction:column}
 #layerDetails>*{flex:none}
 .productionArtworkControls{order:1;border-top:1px solid var(--j-rule);margin-top:10px;padding-top:12px}
@@ -400,3 +401,9 @@ dialog.templateModal{width:min(1180px,calc(100vw - 60px));max-width:none}
 .boardSectionColours{display:flex;gap:6px;padding:8px 10px}
 .boardSectionColours button{width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;border-radius:7px}
 .referenceItem[hidden]{display:none}
+
+#workflowInboxTools{margin:4px 18px 10px;font-weight:600;gap:8px}
+#workflowInboxTools button{background:var(--j-panel,#fff);border-radius:8px;padding:8px 12px}
+#workflowInboxTools button:first-of-type{margin-left:auto}
+dialog input[type=date]{border:0;border-radius:8px;background:var(--j-well,#edf0ef);color:inherit;font:inherit;padding:9px 11px}
+#videoSceneCanvas[hidden]{display:none}
