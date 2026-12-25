@@ -72,6 +72,7 @@ const SHELL_ART = {
   design: '<path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"/>',
   note: '<path d="M4 4h16v11l-5 5H4zM15 20v-5h5M8 9h8"/>',
   colour: '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+  pen: '<path d="m4 20 1-5L16 4l4 4L9 19zM14 6l4 4"/>',
   paste: '<path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 13h6M9 17h4"/>',
   arrange: '<path d="M4 4h9v6H4zM16 4h4v10h-4zM4 13h5v7H4zM12 13h1v7M16 17h4v3h-4z"/>',
   frame: '<path d="M7 3v18M17 3v18M3 7h18M3 17h18"/>',
@@ -351,14 +352,14 @@ function shellDetails() {
     toolbar = main.querySelector('.referenceToolbar'),
     rail = shellMake('aside', 'boardRail', 'rail');
   rail.setAttribute('aria-label', 'Add to the board');
-  for (const [b, name, art] of [[$('referenceFiles'), 'Images', 'image'], [$('referenceAddAssets'), 'Library', 'all'], [$('referenceNote'), 'Note', 'note'], [$('referenceSwatch'), 'Colour', 'colour'], [$('referencePaste'), 'Paste', 'paste'], [$('referenceArrange'), 'Arrange', 'arrange'], [shellNamed(left, 'Artboard frame')[0], 'Artboard', 'frame']]) shellMove(rail, shellRailButton(b, name, SHELL_ART[art]));
+  for (const [b, name, art] of [[$('referenceFiles'), 'Images', 'image'], [$('referenceAddAssets'), 'Library', 'all'], [$('referenceNote'), 'Note', 'note'], [$('referenceSwatch'), 'Colour', 'colour'], [$('boardDraw'), 'Draw', 'pen'], [$('referencePaste'), 'Paste', 'paste'], [$('referenceArrange'), 'Arrange', 'arrange'], [shellNamed(left, 'Artboard frame')[0], 'Artboard', 'frame']]) shellMove(rail, shellRailButton(b, name, SHELL_ART[art]));
 
   const top = shellMake('div', 'boardPill', 'pill top'),
     view = shellMake('div', 'boardView', 'pill low');
   shellMove(top, 'referenceBoards', shellMenuButton('', 'boardMenuPanel', '', 'Board options'));
   shellRename('referenceFit', 'Fit', 'Show the whole board');
   shellRename('referenceFocus', 'Selection', 'Zoom to the selection');
-  shellMove(view, 'referenceFit', 'referenceActual', 'referenceFocus', 'referenceFocusView', 'referenceStatus');
+  shellMove(view, 'referenceFit', 'referenceActual', 'referenceFocus', 'referenceFocusView', 'boardPresentStart', 'referenceStatus');
 
   const menu = $('boardMenuPanel'),
     checks = [...left.querySelectorAll('#boardDirectCommands label'), $('referenceGray').closest('label'), $('referencePin').closest('label')];

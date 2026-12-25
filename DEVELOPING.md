@@ -76,3 +76,10 @@ Run `python Source/Tests/native-smart-previews.py` after building on Windows. Re
 
 
 Board gallery / continuous PDF checks: `node Source/Tests/browser-board-gallery-pdf.cjs` and `python Source/Tests/native-board-gallery-pdf.py`. Set `JAGO_PROJECT_TEST_WORK` to an evidence folder. Fixtures are generated locally; the native probe uses a separate profile. Checks include persistent thumbnails, artwork invalidation, direct open, page scrolling/jumps/search, bounded renders and text selection. Existing Explorer thumbnail setup is separate; the save cover remains embedded PNG.
+
+## Drawing, effects and print sheets (0.19)
+
+- `board-draw.js` keeps drawn marks in `board.marks`, in board pixels. `path()` makes one set of commands used by the screen, the exported picture and the SVG. An arrow may hold `from` / `to` item ids and is measured from those items each time it is drawn, so it follows them. Crop, turn, flip, greyscale and opacity sit on the board item and are written only when used; `forLayer()` turns them into the matching Production layer.
+- `layer-effects.js` keeps effects in `layer.fx`, plus `flipX`, `flipY`, `curve` and `grade` on the layer. A layer with `fx` is painted alone, adjusted, then laid down. Layers without them take the earlier path unchanged.
+- `print-plan.cjs` decides where every design goes on every sheet, in millimetres, and draws nothing. `print-room.js` shows and writes that plan.
+- Checks: `node Source/Tests/print-plan.test.cjs`, `node Source/Tests/browser-draw-print.cjs`.

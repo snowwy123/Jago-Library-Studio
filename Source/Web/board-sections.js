@@ -7,7 +7,7 @@ const sectionsOf=b=>b.sections||[],sectionInside=(s,i)=>{const x=i.x+i.w/2,y=i.y
 function sectionItems(b,s){if(s.collapsed){const held=new Set(s.held);return b.items.filter(i=>held.has(i.id));}return b.items.filter(i=>sectionInside(s,i)&&!sectionHeld(b).has(i.id));}
 function sectionHeld(b){const out=new Set();for(const s of sectionsOf(b))if(s.collapsed)for(const id of s.held)out.add(id);return out;}
 // What a picture of the board holds: folded items are left out, and each section is drawn behind its contents.
-function boardShown(b,chosen=null){const held=sectionHeld(b),items=b.items.filter(i=>!held.has(i.id)&&(!chosen||chosen.has(i.id)));if(chosen)return items;return[...sectionsOf(b).map(s=>({...s,kind:'section',h:s.collapsed?SECTION_HEAD:s.h,stretch:true})),...items];}
+function boardShown(b,chosen=null){const held=sectionHeld(b),items=b.items.filter(i=>!held.has(i.id)&&(!chosen||chosen.has(i.id)));const drawn=BoardDraw.shown(b,items).filter(m=>!chosen||m.from||m.to).map(m=>({id:m.id,kind:'mark',mark:m,...BoardDraw.box(m,b.items),stretch:true}));if(chosen)return[...items,...drawn];return[...sectionsOf(b).map(s=>({...s,kind:'section',h:s.collapsed?SECTION_HEAD:s.h,stretch:true})),...items,...drawn];}
 function sectionCreate(){
  const b=referenceCurrent(),held=sectionHeld(b),chosen=b.items.filter(i=>referenceSelection.has(i.id)&&!held.has(i.id));if(sectionsOf(b).length>=60)return notice('A board can have 60 sections.');referenceCheckpoint();let box;
  if(chosen.length){const r=JagoBoardLayout.bounds(chosen);box={x:r.x-24,y:r.y-SECTION_HEAD-18,w:Math.max(260,r.w+48),h:r.h+SECTION_HEAD+42};}
