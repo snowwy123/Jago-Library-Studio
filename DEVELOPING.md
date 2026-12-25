@@ -83,3 +83,10 @@ Board gallery / continuous PDF checks: `node Source/Tests/browser-board-gallery-
 - `layer-effects.js` keeps effects in `layer.fx`, plus `flipX`, `flipY`, `curve` and `grade` on the layer. A layer with `fx` is painted alone, adjusted, then laid down. Layers without them take the earlier path unchanged.
 - `print-plan.cjs` decides where every design goes on every sheet, in millimetres, and draws nothing. `print-room.js` shows and writes that plan.
 - Checks: `node Source/Tests/print-plan.test.cjs`, `node Source/Tests/browser-draw-print.cjs`.
+
+## Links and PDFs you can click (0.22)
+
+- `links.js`: a link is one string, `link`, on a design layer or board item: a web address, a mailto, or `#` and the id of a design or board. `clean()` decides what is allowed and runs again on opening and export, because a project file can hold anything.
+- `designsPDF` still places one picture per page. `LibraryLinks.page` lays invisible words over it and adds the clickable areas, `finish` adds the page list. Addresses written in text become links by themselves. Helvetica carries the invisible words, so lettering outside Western European alphabets shows but cannot be selected.
+- Boards export to PDF one at a time or all together. Check: `browser-links.cjs`.
+- Image text: the engine is shared with Companion. Check: `native-image-text.py`.
