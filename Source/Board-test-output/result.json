@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "checks": [
+    "300-reference pan/zoom writes lightweight view state with zero full project serializations",
+    "Before/After reflects proposed geometry; preview does not mutate; apply/Undo restores all 300 references; footer visible at 800×600",
+    "Artwork recovery is deferred while interacting and resumes once idle",
+    "Undo keeps the current camera rather than reloading an older cached view",
+    "Searchable multi-board cleanup requires confirmation and keeps other boards/assets"
+  ],
+  "errors": []
+}

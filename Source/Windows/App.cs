@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Cameron Jago Lis Illustrates.
 using System.Linq;using System.Collections.Generic;using System.Collections.Concurrent;using System.Threading;using System.Web.Script.Serialization;using System.Drawing.Text;using System;using System.IO;using System.Drawing;using System.Reflection;using System.Runtime.CompilerServices;using System.Runtime.InteropServices;using System.Security.Cryptography;using System.Threading.Tasks;using System.Windows.Forms;using Microsoft.Web.WebView2.Core;using Microsoft.Web.WebView2.WinForms;
-[assembly: AssemblyTitle("Jago Library + Production Studio")][assembly: AssemblyProduct("Jago Library + Production Studio")][assembly: AssemblyCompany("Cameron Jago Lis Illustrates")][assembly: AssemblyVersion("0.20.0.0")][assembly: AssemblyFileVersion("0.20.0.0")]
+[assembly: AssemblyTitle("Jago Library + Production Studio")][assembly: AssemblyProduct("Jago Library + Production Studio")][assembly: AssemblyCompany("Cameron Jago Lis Illustrates")][assembly: AssemblyVersion("0.21.0.0")][assembly: AssemblyFileVersion("0.21.0.0")]
 static class Program {
  internal static string Root,Files,Test,Open; internal static string BoardCommand;
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]static extern bool SetDllDirectory(string path);

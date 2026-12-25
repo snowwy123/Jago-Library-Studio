@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "checks": [
+    "Board cards show artwork/current state; panning reuses cache; separate Open switches the intended board",
+    "Library uses persistent Board thumbnails after full page reload",
+    "Artwork edits invalidate the affected preview; responsive cards retain accessible controls",
+    "20-page PDF scrolls continuously; page number follows scroll; jump/search retain selectable text and lazy bounded pages",
+    "Zoom, rotation, single-page fallback and close complete without browser errors"
+  ],
+  "errors": []
+}
