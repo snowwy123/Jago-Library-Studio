@@ -308,7 +308,7 @@ function shellDetails() {
   const menu = $('exportMenu');
   $('exportLayout').className = 'go';
   $('dimensions').className = 'help';
-  shellMove(menu, 'dimensions', 'layoutFormat', 'exportLayout', shellHeading('Other exports'), ...$('productionExportMore').querySelectorAll('button'));
+  shellMove(menu, 'dimensions', 'layoutFormat', 'exportLayout', shellHeading('Other exports'), 'printRoomOpen', ...$('productionExportMore').querySelectorAll('button'));
 
   // Whatever is left in the old column or bars keeps a place under Layers.
   for (const box of [left, ...main.querySelectorAll(':scope>.toolbar,:scope>footer')]) {
